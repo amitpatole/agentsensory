@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentsense"
+name = "agentsensory"
 version = "0.1.0"
 description = "Shared sensing contract for AI-agent graders — the verdict/report/intent/handoff models and the Sense protocol behind AgentVision (eyes), Audel (ears) and Verel (brain)."
 readme = "README.md"
@@ -25,11 +25,11 @@ dependencies = ["pydantic>=2.6"]
 dev = ["pytest>=8.0", "ruff>=0.5", "mypy>=1.10"]
 
 [project.urls]
-Homepage = "https://github.com/amitpatole/agentsense"
-Repository = "https://github.com/amitpatole/agentsense"
+Homepage = "https://github.com/amitpatole/agentsensory"
+Repository = "https://github.com/amitpatole/agentsensory"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agentsense"]
+packages = ["src/agentsensory"]
 
 [tool.ruff]
 line-length = 100

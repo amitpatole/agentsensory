@@ -2,7 +2,7 @@
 
 Each sense subclasses this to add domain fields (the eyes add ``viewport``/``image_path``/
 ``capabilities``; the ears add sample-rate/duration/audio-path) and to narrow ``issues`` to its
-own ``Issue`` subclass. The distilled, brain-facing form is a :class:`~agentsense.handoff.Handoff`.
+own ``Issue`` subclass. The distilled, brain-facing form is a :class:`~agentsensory.handoff.Handoff`.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ class ReportBase(BaseModel):
         return self.verdict == Verdict.PASS
 
     def to_handoff(self):
-        """Distill this Report into a :class:`~agentsense.handoff.Handoff` for the brain."""
+        """Distill this Report into a :class:`~agentsensory.handoff.Handoff` for the brain."""
         from .handoff import Handoff
 
         return Handoff.from_report(self)

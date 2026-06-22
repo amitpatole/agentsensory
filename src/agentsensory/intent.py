@@ -1,6 +1,6 @@
 """The *intent* contract — what the agent set out to build (the thought).
 
-A :class:`Brief` is the input side of conformance; :class:`~agentsense.conformance.Conformance`
+A :class:`Brief` is the input side of conformance; :class:`~agentsensory.conformance.Conformance`
 is the graded output. A brief combines free text, an explicit checklist, and (for the eyes) a
 reference artifact.
 """

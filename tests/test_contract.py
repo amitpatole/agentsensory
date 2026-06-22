@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-import agentsense as a
+import agentsensory as a
 
 
 class _VisionKind(str, Enum):  # stand-in for a sense's domain IssueKind str-enum

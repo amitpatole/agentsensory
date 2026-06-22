@@ -1,4 +1,4 @@
-# agentsense
+# agentsensory
 
 Shared sensing contract for AI-agent graders — the verdict/report/intent/handoff models and the `Sense` protocol behind **AgentVision** (eyes 👁), **Audel** (ears 👂) and **Verel** (brain 🧠).
 

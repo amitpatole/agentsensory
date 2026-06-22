@@ -1,4 +1,4 @@
-"""agentsense — the shared sensing contract for AI-agent graders.
+"""agentsensory — the shared sensing contract for AI-agent graders.
 
 The verdict/report/intent/handoff vocabulary behind AgentVision (eyes), Audel (ears) and Verel
 (brain). Pure Pydantic, no heavy deps — safe to import anywhere.

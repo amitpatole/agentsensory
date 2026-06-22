@@ -1,6 +1,6 @@
 """The sense → brain handoff — the *afferent* signal.
 
-A :class:`~agentsense.report.ReportBase` is the full sensory detail; a :class:`Handoff` is the
+A :class:`~agentsensory.report.ReportBase` is the full sensory detail; a :class:`Handoff` is the
 distilled signal a brain acts on directly: a verdict, a prioritized to-do, the open questions
 perception couldn't resolve, and the recommended next action. ``from_report`` is duck-typed over
 any sense's Report (it never imports a domain ``IssueKind``), so eyes and ears hand off identically.
