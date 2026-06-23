@@ -62,7 +62,7 @@ class Handoff(BaseModel):
             (i for i in report.issues
              if _kind_value(i.kind) != INTENT_MISMATCH
              and i.severity in (Severity.ERROR, Severity.CRITICAL)),
-            key=lambda i: _SEV_RANK[i.severity], reverse=True,
+            key=lambda i: _SEV_RANK.get(i.severity, 0), reverse=True,
         )
         todo = [f"[{_kind_value(i.kind)}] {i.message}" for i in defects]
 

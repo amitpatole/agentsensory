@@ -31,10 +31,15 @@ class IssueBase(BaseModel):
 
     @property
     def detail(self) -> dict:
+        # detail_json is untrusted (a sense or a deserialized wire payload sets it). Parsing must
+        # never crash a consumer: malformed JSON raises ValueError (JSONDecodeError), deeply-nested
+        # JSON raises RecursionError, and a non-object top level (e.g. "[1,2]") is not a dict — all
+        # of these degrade to an empty dict so callers can `.get(...)` safely.
         try:
-            return json.loads(self.detail_json)
-        except (json.JSONDecodeError, TypeError):
+            value = json.loads(self.detail_json)
+        except (ValueError, TypeError, RecursionError):
             return {}
+        return value if isinstance(value, dict) else {}
 
     @classmethod
     def make(cls, kind, severity: Severity, message: str, *,

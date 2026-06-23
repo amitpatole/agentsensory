@@ -79,3 +79,48 @@ def test_issue_detail_json_is_string_and_roundtrips():
 def test_handoff_json_roundtrip():
     h = a.ReportBase(verdict=a.Verdict.PASS, summary="ok").to_handoff()
     assert a.Handoff.model_validate_json(h.model_dump_json()).next_action == a.NextAction.DONE
+
+
+# ---- security/robustness regressions (cadence) --------------------------------
+
+import json  # noqa: E402
+
+import pytest  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
+
+
+def test_bbox_rejects_non_finite_and_stays_round_trippable():
+    # +inf passes ge=0 but serialises to JSON null -> non-round-trippable; reject it at construction.
+    for bad in (float("inf"), float("-inf"), float("nan")):
+        with pytest.raises(ValidationError):
+            a.BBox(x=bad, y=0, width=1, height=1)
+    b = a.BBox(x=10, y=20, width=30, height=40)
+    assert a.BBox.model_validate_json(b.model_dump_json()) == b  # finite -> clean round-trip
+
+
+def test_span_enforces_end_after_start():
+    assert a.Span(start_ms=50, end_ms=50).duration_ms == 0      # zero-length is allowed
+    assert a.Span(start_ms=50, end_ms=120).duration_ms == 70
+    with pytest.raises(ValidationError):
+        a.Span(start_ms=120, end_ms=50)     # inverted span must not construct
+
+
+def test_detail_never_crashes_on_hostile_json():
+    # malformed, deeply-nested (RecursionError), and non-object top levels all degrade to {}.
+    assert a.IssueBase(kind="x", severity=a.Severity.ERROR, message="m",
+                       detail_json="{not json").detail == {}
+    deep = "[" * 50000 + "]" * 50000
+    assert a.IssueBase(kind="x", severity=a.Severity.ERROR, message="m",
+                       detail_json=deep).detail == {}
+    assert a.IssueBase(kind="x", severity=a.Severity.ERROR, message="m",
+                       detail_json="[1,2,3]").detail == {}   # list -> not a dict -> {}
+    ok = a.IssueBase.make("x", a.Severity.ERROR, "m", detail={"k": "v"})
+    assert ok.detail == {"k": "v"}
+
+
+def test_report_with_finite_grounding_serialises_to_strict_json():
+    iss = a.IssueBase.make("overflow", a.Severity.ERROR, "m",
+                           bbox=a.BBox(x=1, y=2, width=3, height=4),
+                           span=a.Span(start_ms=0, end_ms=100))
+    r = a.ReportBase(verdict=a.Verdict.FAIL, summary="s", issues=[iss])
+    json.loads(r.model_dump_json())  # strict parse must succeed (no Infinity/NaN tokens)
